@@ -3,12 +3,10 @@ package dev.moneytrail.core.data;
 import dev.moneytrail.core.domain.Category;
 import dev.moneytrail.core.domain.Transaction;
 import dev.moneytrail.core.domain.TxnType;
-import dev.moneytrail.core.domain.UserId;
 import org.springframework.jdbc.core.RowMapper;
 import org.springframework.jdbc.core.simple.JdbcClient;
 import org.springframework.stereotype.Repository;
 
-import java.time.LocalDateTime;
 import java.util.List;
 
 /**
@@ -30,22 +28,10 @@ public class TransactionRepository {
         this.jdbc = jdbc;
     }
 
-    public List<Transaction> findForOwnerBetween(UserId owner, LocalDateTime from, LocalDateTime toExclusive) {
-        return jdbc.sql("SELECT * FROM transactions WHERE owner_id = :o AND ts >= :f AND ts < :t ORDER BY ts, txn_id")
-                .param("o", owner.value()).param("f", from).param("t", toExclusive)
-                .query(MAPPER).list();
-    }
-
     /** Rows for one account, newest first, one page at a time. */
     public List<Transaction> pageForAccountUnscoped(String accountId, int page, int size) {
         return jdbc.sql("SELECT * FROM transactions WHERE account_id = :a ORDER BY ts DESC, txn_id LIMIT :l OFFSET :off")
                 .param("a", accountId).param("l", size).param("off", page * size).query(MAPPER).list();
-    }
-
-    /** Changes the category of one transaction. */
-    public int updateCategoryUnscoped(String txnId, Category category) {
-        return jdbc.sql("UPDATE transactions SET category = :c, version = version + 1 WHERE txn_id = :id")
-                .param("c", category.name()).param("id", txnId).update();
     }
 
     public void insert(Transaction t) {

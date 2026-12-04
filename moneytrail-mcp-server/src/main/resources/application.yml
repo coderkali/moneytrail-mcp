@@ -1,3 +1,14 @@
 spring:
   application:
     name: moneytrail-mcp-server
+  ai:
+    mcp:
+      server:
+        name: moneytrail
+        version: 0.1.0
+        type: SYNC
+        protocol: STREAMABLE
+
+server:
+  port: 8090
+  address: 127.0.0.1   # only this machine can connect

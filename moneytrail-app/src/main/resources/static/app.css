@@ -1,0 +1,41 @@
+:root {
+  --bg: #f4f6fa; --card: #ffffff; --ink: #111827; --muted: #6b7280; --line: #e5e7eb;
+  --brand: #0f766e; --brand-soft: #ccfbf1; --good: #15803d; --bad: #b91c1c;
+  --mono: ui-monospace, "SF Mono", Menlo, monospace;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
+  color: var(--ink); background: var(--bg);
+}
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; }
+.topbar { display: flex; align-items: center; gap: 24px; padding: 14px 28px; background: var(--card); border-bottom: 1px solid var(--line); }
+.brand { display: flex; align-items: center; gap: 10px; }
+.logo { width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; background: var(--brand); color: #fff; font-weight: 700; font-size: 18px; }
+.brand-name { font-weight: 700; font-size: 20px; }
+.pill { font-size: 11px; font-weight: 700; letter-spacing: .06em; color: #92400e; background: #fef3c7; border: 1px solid #fde68a; padding: 4px 8px; border-radius: 999px; }
+.connection { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: 13px; margin-left: auto; }
+.connection .dot { width: 8px; height: 8px; border-radius: 50%; background: #9ca3af; }
+.connection.ok .dot { background: #10b981; }
+.connection.bad .dot { background: var(--bad); }
+.layout { display: grid; grid-template-columns: minmax(0, 1fr) 420px; gap: 20px; padding: 20px 28px 28px; }
+.left, .right { display: flex; flex-direction: column; gap: 20px; min-width: 0; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 20px; }
+.card-head { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+.card-head h2 { font-size: 16px; margin: 0; }
+.hint { font-size: 12px; color: var(--muted); }
+.tool-chip { margin-left: auto; font-family: var(--mono); font-size: 11px; color: var(--brand); background: var(--brand-soft); padding: 3px 8px; border-radius: 6px; }
+.accounts { display: flex; gap: 8px; }
+.accounts button { border: 1px solid var(--line); background: var(--card); padding: 8px 14px; border-radius: 9px; font: inherit; font-size: 14px; cursor: pointer; color: var(--muted); }
+.accounts button.active { border-color: var(--ink); color: var(--ink); font-weight: 600; }
+.table-wrap { max-height: 560px; overflow: auto; border-top: 1px solid var(--line); }
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+th { text-align: left; font-size: 12px; color: var(--muted); font-weight: 600; padding: 10px 8px; position: sticky; top: 0; background: var(--card); border-bottom: 1px solid var(--line); }
+td { padding: 9px 8px; border-bottom: 1px solid #f3f4f6; white-space: nowrap; }
+td.note { font-family: var(--mono); font-size: 12px; color: #374151; max-width: 260px; overflow: hidden; text-overflow: ellipsis; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+.cat { font-size: 12px; padding: 2px 8px; border-radius: 999px; background: var(--bg); }
+.tool { border: 1px solid var(--line); border-radius: 10px; padding: 12px; }
+.tool-name { font-family: var(--mono); font-weight: 700; color: var(--brand); }
+.tool-desc { font-size: 13px; color: #374151; margin: 6px 0 8px; }
+.param { font-family: var(--mono); font-size: 12px; color: var(--muted); }
+.param b { color: var(--ink); }
+pre.call { margin: 0; font-family: var(--mono); font-size: 12px; background: var(--bg); padding: 12px; border-radius: 10px; white-space: pre-wrap; }

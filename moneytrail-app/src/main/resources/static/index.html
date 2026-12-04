@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MoneyTrail</title>
+  <link rel="stylesheet" href="/app.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <span class="logo" aria-hidden="true">₹</span>
+    <span class="brand-name">MoneyTrail</span>
+    <span class="pill">SYNTHETIC DATA</span>
+  </div>
+  <div class="connection" id="connection"><span class="dot"></span><span id="connection-text">Connecting to MoneyTrail MCP…</span></div>
+</header>
+
+<main class="layout">
+  <section class="left">
+    <div class="accounts" id="accounts">
+      <button data-account="ICICI-XX07" class="active">ICICI-XX07</button>
+      <button data-account="HDFC-XX01">HDFC-XX01</button>
+    </div>
+    <div class="card">
+      <div class="card-head">
+        <h2>Transactions</h2>
+        <span class="hint" id="rows-count"></span>
+        <span class="tool-chip">list_transactions</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>ID</th><th>Date</th><th>Merchant</th><th>Category</th><th class="num">Amount</th><th>UPI note</th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <aside class="right">
+    <div class="card">
+      <div class="card-head"><h2>Tools on the server</h2><span class="hint">tools/list</span></div>
+      <div id="tools"></div>
+    </div>
+    <div class="card">
+      <div class="card-head"><h2>Last MCP call</h2><span class="hint">tools/call</span></div>
+      <pre class="call" id="call">—</pre>
+    </div>
+  </aside>
+</main>
+<script src="/app.js"></script>
+</body>
+</html>

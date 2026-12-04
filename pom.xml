@@ -18,11 +18,13 @@
   <modules>
     <module>moneytrail-core</module>
     <module>moneytrail-mcp-server</module>
+    <module>moneytrail-app</module>
   </modules>
 
   <properties>
     <java.version>21</java.version>
     <spring-ai.version>2.1.0</spring-ai.version>
+    <mcp-sdk.version>2.2.0</mcp-sdk.version>  <!-- the MCP Java SDK that Spring AI 2.1.0 uses -->
   </properties>
 
   <dependencyManagement>

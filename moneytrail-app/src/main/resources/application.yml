@@ -1,0 +1,10 @@
+server:
+  port: 8081
+  address: 127.0.0.1
+
+spring:
+  application:
+    name: moneytrail-app
+
+moneytrail:
+  mcp-server: http://127.0.0.1:8090   # our MoneyTrail MCP server (MCP endpoint: /mcp)
