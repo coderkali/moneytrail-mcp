@@ -8,3 +8,23 @@ spring:
 
 moneytrail:
   mcp-server: http://127.0.0.1:8090   # our MoneyTrail MCP server (MCP endpoint: /mcp)
+  login-server-logout: http://localhost:9400/connect/logout   # signing out also ends the session at the login server
+  after-logout: http://127.0.0.1:8081/
+
+# Ep 2: a person signs in at our login server (moneytrail-auth, port 9400). LOCAL LAB demo values.
+spring.security.oauth2.client:
+  registration:
+    moneytrail:
+      client-id: moneytrail-app
+      client-secret: app-demo-secret
+      authorization-grant-type: authorization_code
+      redirect-uri: "http://127.0.0.1:8081/login/oauth2/code/moneytrail"
+      scope: [openid]
+      provider: moneytrail
+  provider:
+    moneytrail:
+      authorization-uri: http://localhost:9400/oauth2/authorize
+      token-uri: http://localhost:9400/oauth2/token
+      jwk-set-uri: http://localhost:9400/oauth2/jwks
+      user-info-uri: http://localhost:9400/userinfo
+      user-name-attribute: sub

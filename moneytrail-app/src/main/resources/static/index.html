@@ -13,15 +13,18 @@
     <span class="brand-name">MoneyTrail</span>
     <span class="pill">SYNTHETIC DATA</span>
   </div>
+  <div class="who"><span class="hi" id="hi">Hi</span>
+    <span class="lab">Signed in as <b id="me"></b> · <form method="post" action="/logout" class="out"><input type="hidden" name="_csrf" id="csrf"><button type="submit">Sign out</button></form></span>
+  </div>
   <div class="connection" id="connection"><span class="dot"></span><span id="connection-text">Connecting to MoneyTrail MCP…</span></div>
 </header>
 
 <main class="layout">
   <section class="left">
-    <div class="accounts" id="accounts">
-      <button data-account="ICICI-XX07" class="active">ICICI-XX07</button>
-      <button data-account="HDFC-XX01">HDFC-XX01</button>
-    </div>
+    <form class="ask" id="ask">
+      <label>Account <input id="account" placeholder="e.g. ICICI-XX07" autocomplete="off" spellcheck="false"></label>
+      <button type="submit">Show transactions</button>
+    </form>
     <div class="card">
       <div class="card-head">
         <h2>Transactions</h2>

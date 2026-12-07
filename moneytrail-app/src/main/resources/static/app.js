@@ -33,13 +33,21 @@ async function loadTools() {
   }
 }
 
+async function showHi() {
+  const me = await (await fetch("/api/me")).json();   // who the APP signed in (the server checks the token itself)
+  const name = me.name.charAt(0).toUpperCase() + me.name.slice(1);
+  $("hi").textContent = "Hi, " + name;
+  $("me").textContent = name;
+  $("csrf").value = me.csrf;
+}
+
 async function loadTransactions(accountId) {
-  const call = await (await fetch("/api/transactions?accountId=" + encodeURIComponent(accountId))).json();
-  $("call").textContent = JSON.stringify({ tool: call.tool, arguments: call.arguments }, null, 2)
-    + "\n\n→ " + call.result.split("\n").filter(Boolean).length + " rows in " + call.millis + " ms";
+  const call = await (await fetch("/api/transactions?" + new URLSearchParams(callParams(accountId)))).json();
+  $("call").textContent = "sent: " + call.sent + "\n" + JSON.stringify({ tool: call.tool, arguments: call.arguments }, null, 2)
+    + "\n\n→ " + call.result.split("\n").filter((l) => l.includes(" | ")).length + " rows in " + call.millis + " ms";
   const body = $("rows");
   body.replaceChildren();
-  const lines = call.result.split("\n").filter(Boolean);
+  const lines = call.result.split("\n").filter((l) => l.includes(" | "));
   lines.forEach((line) => {
     const [id, date, merchant, category, amount, note] = line.split(" | ");
     const tr = el("tr");
@@ -49,15 +57,22 @@ async function loadTransactions(accountId) {
     tr.append(el("td", "note", note));
     body.append(tr);
   });
+  if (lines.length === 0) {
+    const tr = el("tr"); const td = el("td", "empty", call.result || "No rows."); td.colSpan = 6; tr.append(td); body.append(tr);
+  }
   $("rows-count").textContent = lines.length + " newest";
 }
 
-document.querySelectorAll("#accounts button").forEach((b) => {
-  b.onclick = () => {
-    document.querySelectorAll("#accounts button").forEach((x) => x.classList.toggle("active", x === b));
-    loadTransactions(b.dataset.account);
-  };
-});
+// What the page sends with each call: only the account. Who you are travels as your token, not as an argument.
+function callParams(accountId) {
+  return { accountId };
+}
 
+$("ask").onsubmit = (e) => {
+  e.preventDefault();
+  const account = $("account").value.trim();
+  if (account) loadTransactions(account);
+};
+
+showHi();
 loadTools();
-loadTransactions("ICICI-XX07");

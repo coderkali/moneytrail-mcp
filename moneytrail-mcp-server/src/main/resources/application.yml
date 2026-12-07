@@ -12,3 +12,8 @@ spring:
 server:
   port: 8090
   address: 127.0.0.1   # only this machine can connect
+
+moneytrail:
+  security:
+    issuer: http://localhost:9400            # our login server: the only one whose notes we accept
+    resource: http://127.0.0.1:8090/mcp      # who we are: a note must name us (audience)

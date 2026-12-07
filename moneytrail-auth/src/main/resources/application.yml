@@ -1,0 +1,27 @@
+# LOCAL LAB ONLY: fictional users, demo passwords, nothing here protects real data.
+server:
+  port: 9400
+
+moneytrail:
+  resource: http://127.0.0.1:8090/mcp      # the audience every access token names: our MCP server
+  demo-users:
+    sara: sara-demo-pass
+    dev: dev-demo-pass
+
+spring:
+  security:
+    oauth2:
+      authorizationserver:
+        issuer: http://localhost:9400
+        client:
+          moneytrail-app:               # our MoneyTrail web app; a person signs in
+            registration:
+              client-id: moneytrail-app
+              client-secret: "{noop}app-demo-secret"
+              client-authentication-methods: [client_secret_basic]
+              authorization-grant-types: [authorization_code, refresh_token]
+              redirect-uris: [http://127.0.0.1:8081/login/oauth2/code/moneytrail]
+              post-logout-redirect-uris: [http://127.0.0.1:8081/]
+              scopes: [openid]
+            require-proof-key: true
+            require-authorization-consent: false

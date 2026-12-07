@@ -3,8 +3,8 @@ package dev.moneytrail.core.domain;
 import java.util.Objects;
 
 /**
- * A user the server has VERIFIED (from a token, or the configured local stdio user).
- * Never build one from a tool argument or from client _meta.
+ * A user the server has VERIFIED, from a checked login token.
+ * Never build one from a tool argument, or from anything else the caller sends.
  */
 public record UserId(String value) {
     public UserId {

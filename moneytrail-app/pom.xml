@@ -15,6 +15,11 @@
       <groupId>org.springframework.boot</groupId>
       <artifactId>spring-boot-starter-webmvc</artifactId>
     </dependency>
+    <!-- Ep 2: a person signs in at our login server; we get their access token -->
+    <dependency>
+      <groupId>org.springframework.boot</groupId>
+      <artifactId>spring-boot-starter-security-oauth2-client</artifactId>
+    </dependency>
     <!-- The official MCP Java SDK: the client side of the protocol -->
     <dependency>
       <groupId>io.modelcontextprotocol.sdk</groupId>

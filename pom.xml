@@ -19,12 +19,16 @@
     <module>moneytrail-core</module>
     <module>moneytrail-mcp-server</module>
     <module>moneytrail-app</module>
+    <module>moneytrail-auth</module>
   </modules>
 
   <properties>
     <java.version>21</java.version>
     <spring-ai.version>2.1.0</spring-ai.version>
     <mcp-sdk.version>2.2.0</mcp-sdk.version>  <!-- the MCP Java SDK that Spring AI 2.1.0 uses -->
+    <!-- Security fixes, newer than what Spring Boot 4.2.0 ships (remove when Boot catches up) -->
+    <tomcat.version>11.0.29</tomcat.version>  <!-- CVE-2026-116561, -118028, -116830, -118233 (fixed in 11.0.29) -->
+    <objenesis.version>3.6</objenesis.version>  <!-- CVE-2026-116486, test scope only (fixed in 3.6) -->
   </properties>
 
   <dependencyManagement>
@@ -41,6 +45,33 @@
         <artifactId>moneytrail-core</artifactId>
         <version>${project.version}</version>
       </dependency>
+      <dependency>
+        <groupId>org.objenesis</groupId>
+        <artifactId>objenesis</artifactId>
+        <version>${objenesis.version}</version>
+      </dependency>
+      <!-- CVE-2026-110974: android-json (2013, never fixed) comes with spring-boot-starter-test.
+           Swap it for the maintained org.json, which limits nesting depth. Test scope only. -->
+      <dependency>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-test</artifactId>
+        <version>4.2.0</version>  <!-- same as the Spring Boot parent above -->
+        <exclusions>
+          <exclusion>
+            <groupId>com.vaadin.external.google</groupId>
+            <artifactId>android-json</artifactId>
+          </exclusion>
+        </exclusions>
+      </dependency>
     </dependencies>
   </dependencyManagement>
+
+  <dependencies>
+    <dependency>
+      <groupId>org.json</groupId>
+      <artifactId>json</artifactId>
+      <version>20260814</version>
+      <scope>test</scope>
+    </dependency>
+  </dependencies>
 </project>

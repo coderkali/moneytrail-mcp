@@ -3,6 +3,7 @@ package dev.moneytrail.core.data;
 import dev.moneytrail.core.domain.Category;
 import dev.moneytrail.core.domain.Transaction;
 import dev.moneytrail.core.domain.TxnType;
+import dev.moneytrail.core.domain.UserId;
 import org.springframework.jdbc.core.RowMapper;
 import org.springframework.jdbc.core.simple.JdbcClient;
 import org.springframework.stereotype.Repository;
@@ -28,10 +29,13 @@ public class TransactionRepository {
         this.jdbc = jdbc;
     }
 
-    /** Rows for one account, newest first, one page at a time. */
-    public List<Transaction> pageForAccountUnscoped(String accountId, int page, int size) {
-        return jdbc.sql("SELECT * FROM transactions WHERE account_id = :a ORDER BY ts DESC, txn_id LIMIT :l OFFSET :off")
-                .param("a", accountId).param("l", size).param("off", page * size).query(MAPPER).list();
+    /**
+     * Rows for one account, newest first, one page at a time, and ONLY if they belong to this owner.
+     * The owner is a user the server has verified (UserId), never a value from the request.
+     */
+    public List<Transaction> pageForAccount(UserId owner, String accountId, int page, int size) {
+        return jdbc.sql("SELECT * FROM transactions WHERE account_id = :a AND owner_id = :o ORDER BY ts DESC, txn_id LIMIT :l OFFSET :off")
+                .param("a", accountId).param("o", owner.value()).param("l", size).param("off", page * size).query(MAPPER).list();
     }
 
     public void insert(Transaction t) {
